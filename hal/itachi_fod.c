@@ -13,7 +13,7 @@
 #define _GNU_SOURCE
 #include "itachi_fod.h"
 #include <android/binder_ibinder.h>
-#include <android/binder_manager.h>
+#include "itachi_binder_mgr.h"
 #include <android/binder_parcel.h>
 #include <android/binder_status.h>
 #include <errno.h>
@@ -89,7 +89,7 @@ static AIBinder *tf;
 static int touch_set_mode(int dev, int mode, int val, int *ret) {
     if (c.touch_txn_set <= 0) return -ENOSYS;
     if (!tf) {
-        tf = AServiceManager_checkService(c.touch_service);
+        tf = itachi_AServiceManager_checkService(c.touch_service);
         if (!tf) { itachi_trace("touchfeature service %s not found", c.touch_service); return -ENODEV; }
     }
     AParcel *in = NULL, *out = NULL;

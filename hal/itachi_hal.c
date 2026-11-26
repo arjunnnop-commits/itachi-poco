@@ -16,7 +16,7 @@
  */
 #define _GNU_SOURCE
 #include <android/binder_ibinder.h>
-#include <android/binder_manager.h>
+#include "itachi_binder_mgr.h"
 #include <android/binder_parcel.h>
 #include <android/binder_process.h>
 #include <android/binder_status.h>
@@ -347,7 +347,7 @@ static int publish(const char *desc, AIBinder_Class_onTransact txn, const char *
     /* system_server (system partition) calls us, so the binder must be VINTF-stable. */
     void (*mark)(AIBinder *) = (void (*)(AIBinder *))dlsym(RTLD_DEFAULT, "AIBinder_markVintfStability");
     if (mark) mark(b); else LOG("AIBinder_markVintfStability missing!");
-    binder_exception_t ex = AServiceManager_addService(b, instance);
+    binder_exception_t ex = itachi_AServiceManager_addService(b, instance);
     LOG("addService %s -> %d", instance, (int)ex);
     return ex == EX_NONE ? 0 : -1;
 }
