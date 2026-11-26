@@ -12,6 +12,7 @@
  */
 #define _GNU_SOURCE
 #include "itachi_fod.h"
+#include <stdbool.h>
 #include <android/binder_ibinder.h>
 #include "itachi_binder_mgr.h"
 #include <android/binder_parcel.h>

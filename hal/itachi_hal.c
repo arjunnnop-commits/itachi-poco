@@ -15,6 +15,7 @@
  * Only the public libbinder_ndk C API is used (no generated code needed).
  */
 #define _GNU_SOURCE
+#include <stdbool.h>
 #include <android/binder_ibinder.h>
 #include "itachi_binder_mgr.h"
 #include <android/binder_parcel.h>
@@ -181,8 +182,8 @@ static void ok_header(AParcel *out) {
     AParcel_writeStatusHeader(out, st);
     AStatus_delete(st);
 }
-static bool str_get(const void *arr, size_t i, const char **s, int32_t *len) {
-    const char *const *a = arr; *s = a[i]; *len = (int32_t)strlen(a[i]); return true;
+static const char *str_get(const void *arr, size_t i, int32_t *len) {
+    const char *const *a = arr; *len = (int32_t)strlen(a[i]); return a[i];
 }
 
 /* ---------- DisplayPanelFeature ---------- */
