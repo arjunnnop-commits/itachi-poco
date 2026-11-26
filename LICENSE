@@ -1,0 +1,8 @@
+ITACHI for POCO X6 Pro (duchamp)
+Copyright (c) 2026 @yooitachiijod. All rights reserved.
+Written from scratch. No third-party source code is included.
+Credit @yooitachiijod must be kept in any redistribution. No modification or redistribution without permission.
+
+License enforcement: the HALs verify an Ed25519-signed license issued by @yooitachiijod (license.lic) and the
+author name in system/build.prop (ro.itachi.author). Removing or bypassing this check is not permitted.
+Third-party: TweetNaCl (public domain) in third_party/.
