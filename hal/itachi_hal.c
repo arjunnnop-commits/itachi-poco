@@ -18,7 +18,7 @@
 #include <android/binder_ibinder.h>
 #include "itachi_binder_mgr.h"
 #include <android/binder_parcel.h>
-#include <android/binder_process.h>
+#include "itachi_binder_mgr.h"
 #include <android/binder_status.h>
 #include <android/log.h>
 #include <sys/system_properties.h>
@@ -363,8 +363,8 @@ int main(void) {
     load_conf();
     itachi_fod_init(CONF_PATH);
     LOG("starting (trace=%d, doze=%s)", cfg.trace, cfg.doze_node);
-    ABinderProcess_setThreadPoolMaxThreadCount(3);
-    ABinderProcess_startThreadPool();
+    itachi_ABinderProcess_setThreadPoolMaxThreadCount(3);
+    itachi_ABinderProcess_startThreadPool();
     int bad = 0;
     char inst[160];
     snprintf(inst, sizeof inst, "%s/default", itachi_sealed(S_TOUCH_DESC));
@@ -372,6 +372,6 @@ int main(void) {
     snprintf(inst, sizeof inst, "%s/default", itachi_sealed(S_DPF_DESC));
     bad |= publish(itachi_sealed(S_DPF_DESC), dpf_txn, inst);
     if (bad) LOG("one or more services failed to register (check SELinux / vintf manifest)");
-    ABinderProcess_joinThreadPool();
+    itachi_ABinderProcess_joinThreadPool();
     return 1;
 }

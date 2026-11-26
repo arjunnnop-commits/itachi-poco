@@ -24,4 +24,24 @@ static inline AIBinder *itachi_AServiceManager_checkService(const char *instance
     if (!f) f = (fn_t)itachi_bm_sym("AServiceManager_checkService");
     return f ? f(instance) : NULL;
 }
+
+/* binder_process.h is platform-only as well: same trick for ABinderProcess_* */
+static inline void itachi_ABinderProcess_setThreadPoolMaxThreadCount(unsigned int n) {
+    typedef int (*fn_t)(unsigned int);
+    static fn_t f;
+    if (!f) f = (fn_t)itachi_bm_sym("ABinderProcess_setThreadPoolMaxThreadCount");
+    if (f) f(n);
+}
+static inline void itachi_ABinderProcess_startThreadPool(void) {
+    typedef void (*fn_t)(void);
+    static fn_t f;
+    if (!f) f = (fn_t)itachi_bm_sym("ABinderProcess_startThreadPool");
+    if (f) f();
+}
+static inline void itachi_ABinderProcess_joinThreadPool(void) {
+    typedef void (*fn_t)(void);
+    static fn_t f;
+    if (!f) f = (fn_t)itachi_bm_sym("ABinderProcess_joinThreadPool");
+    if (f) f();
+}
 #endif
